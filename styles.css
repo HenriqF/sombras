@@ -1,5 +1,6 @@
 body{
     font-family: 'Hack', monospace;
+    font-size: 130%;
 }
 
 span {
@@ -21,6 +22,10 @@ button{
 }
 button:active{
     background-color: rgb(235, 235, 235);
+}
+
+input{
+    width: 35vw;
 }
 
 .a {

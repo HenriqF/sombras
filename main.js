@@ -1,6 +1,9 @@
 const box = document.getElementById('box');
 const resultado = document.getElementById('resultado');
+const inset = document.getElementById('inset');
 const state = {x:0,y:0,blur:12,spread:0,color:'rgba(0, 0, 0, 0.5)'};
+
+var addInset = false;
 
 document.querySelectorAll('input[type="range"]').forEach(slider => {
     const value_label = document.getElementById(slider.dataset.target);
@@ -20,6 +23,9 @@ document.getElementById('random').addEventListener('click', () =>{
     state.y = randint(-50,50);
     state.blur = randint(0,200);
     state.spread = randint(0,200);
+    if (randint(0, 1) == 1){
+        addInset = !addInset;
+    }
     document.querySelectorAll('input[type="range"]').forEach(slider => {
         const value_label = document.getElementById(slider.dataset.target);
         const var_name = slider.dataset.var;
@@ -30,14 +36,27 @@ document.getElementById('random').addEventListener('click', () =>{
     newstyle();
 })
 
+resultado.addEventListener("input", () => {
+    box.style.boxShadow = resultado.value.slice(12);
+});
+
+inset.addEventListener("click", () => {
+    addInset = !addInset;
+    newstyle();
+});
+
 function randint(x, y){
     return Math.floor(Math.random() * (y - x + 1)) + x;
 }
 
 function newstyle(){
-    const shadow = `${state.x}px ${state.y}px ${state.blur}px ${state.spread}px ${state.color}`;
+    let shadow = `${state.x}px ${state.y}px ${state.blur}px ${state.spread}px ${state.color}`;
+    if (addInset){
+        shadow = 'inset ' + shadow;
+    }
+
     box.style.boxShadow = shadow;
-    resultado.textContent = 'box-shadow: '+shadow;
+    resultado.value = 'box-shadow: '+shadow;
 }
 
 
